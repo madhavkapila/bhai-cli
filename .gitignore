@@ -23,6 +23,7 @@ env/
 # Environment
 .env
 .env.local
+pypi_config.txt
 
 # Config (user-generated)
 config.yaml
@@ -38,3 +39,7 @@ poetry.lock
 .pytest_cache/
 htmlcov/
 .coverage
+
+# Documentation
+bhai_cli_documentation.html
+

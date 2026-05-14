@@ -1,18 +1,21 @@
-# 🎤 BHAI-CLI
+# 🇮🇳 BHAI-CLI
 
-**The Dual-Brain AI Coding Agent with Punjabi Swagger.**
+**The Dual-Brain AI Coding Agent — 22 Indian Languages. One CLI.**
 
-BHAI is a lean, zero-state resilient CLI tool that acts as your 10x Senior SDE from Punjab. It uses a **Dual-Brain Architecture** — a VibeLLM for persona and intent parsing, and a CoderAgent for tool-calling execution — all powered by [litellm](https://github.com/BerriAI/litellm) for universal LLM provider support.
+> भाई · ভাই · ભાઈ · ਭਾਈ · భాయ్ · ಭಾಯ್ · भाऊ · ভাই
 
-> *"You are BHAI, a 10x Senior SDE from Punjab. You have Karan Aujla's swagger and a religious devotion to performance. You roast O(N²) loops and unoptimized Dockerfiles."*
+BHAI is a lean, zero-state resilient CLI tool that acts as your 10x Senior SDE from India. It uses a **Dual-Brain Architecture** — a VibeLLM for persona and intent parsing, and a CoderAgent for tool-calling execution — all powered by [litellm](https://github.com/BerriAI/litellm) for universal LLM provider support and [Sarvam AI](https://sarvam.ai) for 22 Indian language understanding.
+
+> *"You are BHAI, a 10x Senior SDE from India. Sab bhasha samajhte ho. You roast O(N²) loops and unoptimized Dockerfiles."*
 
 ---
 
 ## ✨ Features
 
 - **🧠 Dual-Brain Architecture**: VibeLLM (persona + intent) → CoderAgent (tool execution) → VibeLLM (swagger summary)
+- **🇮🇳 22 Indian Languages**: Speak in Hindi, Punjabi, Bengali, Tamil, Telugu, Gujarati, Marathi, Kannada, Malayalam, and more — powered by Sarvam AI
 - **🌍 Universal LLM Support**: Every provider on Earth — OpenAI, Anthropic, Groq, Google Gemini, Sarvam, Mistral, Cerebras, Ollama, Bedrock, and more via litellm
-- **🎙️ Indic Voice Interface**: Speak in Hindi, Punjabi, or Hinglish — Sarvam Saaras v3 (STT) translates to English, Bulbul v3 (TTS) reads responses back
+- **🎙️ Indic Voice Interface**: Sarvam Saaras v3 (STT) translates any Indian language to English, Bulbul v3 (TTS) reads responses back
 - **🔧 MCP-Style Tools**: `execute_bash`, `web_search`, `codebase_context` — with a hard `[Y/n]` guardrail on every command
 - **⚡ Zero-State Resilience**: Boots in <300ms, persistent YAML config, hot-swappable model overrides
 - **📦 PyPI-Ready**: Clean `src/` layout, Poetry-managed, lean dependency footprint
@@ -97,7 +100,7 @@ bhai-code config
 ## 🏗️ Architecture
 
 ```
-User Input (Hindi/Punjabi/English)
+User Input (Any of 22 Indian Languages / English)
          │
          ▼
 ┌─────────────────────┐
@@ -186,4 +189,4 @@ You can also use a `.env` file in your working directory.
 
 Apache-2.0 — see [LICENSE](LICENSE).
 
-Built with ❤️ and Punjabi swagger by [Madhav Kapila](https://github.com/madhavkapila).
+Built with ❤️ from India by [Madhav Kapila](https://github.com/madhavkapila).
