@@ -10,6 +10,7 @@ from __future__ import annotations
 from bhai_cli.tools.bash import execute_bash
 from bhai_cli.tools.search import web_search
 from bhai_cli.tools.codebase import codebase_context
+from bhai_cli.tools.file_ops import read_file, write_file, edit_file, list_directory
 
 # ---------------------------------------------------------------------------
 # Tool Registry: JSON schemas for litellm tool_choice
@@ -21,7 +22,7 @@ TOOL_SCHEMAS: list[dict] = [
         "function": {
             "name": "execute_bash",
             "description": (
-                "Execute a bash command on the user's Ubuntu terminal. "
+                "Execute a bash command on the user's terminal. "
                 "Returns stdout and stderr. ALWAYS requires user confirmation before execution. "
                 "Use for: running scripts, installing packages, git operations, docker commands, "
                 "file manipulation, and any system-level task."
@@ -85,7 +86,7 @@ TOOL_SCHEMAS: list[dict] = [
                     },
                     "include_content": {
                         "type": "boolean",
-                        "description": "If true, include full file content (use sparingly). Default: false.",
+                        "description": "If true, include full file content. Default: false. MUST BE A NATIVE JSON BOOLEAN (true/false), NOT A STRING.",
                     },
                     "max_depth": {
                         "type": "integer",
@@ -93,6 +94,115 @@ TOOL_SCHEMAS: list[dict] = [
                     },
                 },
                 "required": ["path"],
+            },
+        },
+    },
+    # ── File Operations (agentic execution) ──
+    {
+        "type": "function",
+        "function": {
+            "name": "read_file",
+            "description": (
+                "Read the contents of a file. Always read a file before editing it. "
+                "Use start_line/end_line to read specific sections of large files."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "path": {
+                        "type": "string",
+                        "description": "Path to the file to read.",
+                    },
+                    "start_line": {
+                        "type": "integer",
+                        "description": "1-indexed start line. 0 means beginning of file.",
+                    },
+                    "end_line": {
+                        "type": "integer",
+                        "description": "1-indexed end line. 0 means end of file.",
+                    },
+                },
+                "required": ["path"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "write_file",
+            "description": (
+                "Create a new file or overwrite an existing file with content. "
+                "Requires user confirmation. Parent directories are created automatically."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "path": {
+                        "type": "string",
+                        "description": "Path to the file to create/overwrite.",
+                    },
+                    "content": {
+                        "type": "string",
+                        "description": "The full content to write to the file.",
+                    },
+                },
+                "required": ["path", "content"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "edit_file",
+            "description": (
+                "Edit a file by replacing exact text. ALWAYS read the file first to get "
+                "the exact text to replace. The old_text must match exactly."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "path": {
+                        "type": "string",
+                        "description": "Path to the file to edit.",
+                    },
+                    "old_text": {
+                        "type": "string",
+                        "description": "The exact text to find and replace.",
+                    },
+                    "new_text": {
+                        "type": "string",
+                        "description": "The replacement text.",
+                    },
+                },
+                "required": ["path", "old_text", "new_text"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "list_directory",
+            "description": (
+                "List files and subdirectories in a directory. "
+                "Use recursive=true to explore nested structure."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "path": {
+                        "type": "string",
+                        "description": "Path to the directory. Default: current directory.",
+                    },
+                    "recursive": {
+                        "type": "boolean",
+                        "description": "If true, list recursively. Default: false. MUST BE A NATIVE JSON BOOLEAN (true/false), NOT A STRING.",
+                    },
+                    "max_depth": {
+                        "type": "integer",
+                        "description": "Max recursion depth when recursive=true. Default: 3.",
+                    },
+                },
+                "required": [],
             },
         },
     },
@@ -106,6 +216,10 @@ TOOL_DISPATCH = {
     "execute_bash": execute_bash,
     "web_search": web_search,
     "codebase_context": codebase_context,
+    "read_file": read_file,
+    "write_file": write_file,
+    "edit_file": edit_file,
+    "list_directory": list_directory,
 }
 
 

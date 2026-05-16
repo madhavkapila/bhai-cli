@@ -62,7 +62,7 @@ class TestToolSchemas:
     def test_schemas_structure(self):
         from bhai_cli.tools import TOOL_SCHEMAS
 
-        assert len(TOOL_SCHEMAS) == 3
+        assert len(TOOL_SCHEMAS) == 7
         for schema in TOOL_SCHEMAS:
             assert schema["type"] == "function"
             assert "function" in schema

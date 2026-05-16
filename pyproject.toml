@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "bhai-cli"
-version = "0.1.0"
+version = "0.2.4"
 description = "BHAI — The Dual-Brain AI Coding Agent with Punjabi Swagger. Indic-native voice + universal LLM tool-calling."
 authors = ["Madhav Kapila <smartatk04@gmail.com>"]
 readme = "README.md"

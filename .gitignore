@@ -43,3 +43,5 @@ htmlcov/
 # Documentation
 bhai_cli_documentation.html
 
+# Chat Logs
+bhai-cli-chat-history.txt

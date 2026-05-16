@@ -1,10 +1,10 @@
 # 🇮🇳 BHAI-CLI
 
-**The Dual-Brain AI Coding Agent — 22 Indian Languages. One CLI.**
+**The Dual-Brain Agentic Coding CLI — 22 Indian Languages. One CLI.**
 
-> भाई · ভাই · ભાઈ · ਭਾਈ · భాయ్ · ಭಾಯ್ · भाऊ · ভাই
+> भाई · ভাই · ભાઈ · ਭਾਈ · భాయ్ · ಭಾಯ್ · भाऊ · ଭାଇ
 
-BHAI is a lean, zero-state resilient CLI tool that acts as your 10x Senior SDE from India. It uses a **Dual-Brain Architecture** — a VibeLLM for persona and intent parsing, and a CoderAgent for tool-calling execution — all powered by [litellm](https://github.com/BerriAI/litellm) for universal LLM provider support and [Sarvam AI](https://sarvam.ai) for 22 Indian language understanding.
+BHAI is a lean, zero-state resilient CLI tool that acts as your 10x Senior SDE from India. It uses a **Dual-Brain Manager-Worker Architecture** — a VibeLLM for persona, planning, and review, and a CoderAgent for autonomous tool-calling execution — all powered by [litellm](https://github.com/BerriAI/litellm) for universal LLM provider support and [Sarvam AI](https://sarvam.ai) for 22 Indian language understanding.
 
 > *"You are BHAI, a 10x Senior SDE from India. Sab bhasha samajhte ho. You roast O(N²) loops and unoptimized Dockerfiles."*
 
@@ -12,13 +12,15 @@ BHAI is a lean, zero-state resilient CLI tool that acts as your 10x Senior SDE f
 
 ## ✨ Features
 
-- **🧠 Dual-Brain Architecture**: VibeLLM (persona + intent) → CoderAgent (tool execution) → VibeLLM (swagger summary)
-- **🇮🇳 22 Indian Languages**: Speak in Hindi, Punjabi, Bengali, Tamil, Telugu, Gujarati, Marathi, Kannada, Malayalam, and more — powered by Sarvam AI
-- **🌍 Universal LLM Support**: Every provider on Earth — OpenAI, Anthropic, Groq, Google Gemini, Sarvam, Mistral, Cerebras, Ollama, Bedrock, and more via litellm
-- **🎙️ Indic Voice Interface**: Sarvam Saaras v3 (STT) translates any Indian language to English, Bulbul v3 (TTS) reads responses back
-- **🔧 MCP-Style Tools**: `execute_bash`, `web_search`, `codebase_context` — with a hard `[Y/n]` guardrail on every command
-- **⚡ Zero-State Resilience**: Boots in <300ms, persistent YAML config, hot-swappable model overrides
-- **📦 PyPI-Ready**: Clean `src/` layout, Poetry-managed, lean dependency footprint
+- **🧠 Dual-Brain Agentic Architecture**: VibeLLM (Manager/Planner) delegates step-by-step tasks to the CoderAgent (Worker) which autonomously executes tools in a loop.
+- **🤖 MCP-Powered File Operations**: Full agentic capability to `read_file`, `write_file`, `edit_file`, and `list_directory` autonomously to build features from scratch.
+- **💾 Persistent Session Management**: Chat histories are saved locally with LLM-auto-generated titles. Resume past context anytime from the interactive menu.
+- **🖥️ Interactive Menu-Driven CLI**: Simply run `bhai-code` for a rich, beautifully colored terminal UI to chat, manage sessions, and configure settings.
+- **🔒 Secure Secrets Storage**: API keys are strictly separated into a `0600` permission `secrets.yaml` and masked during screen display.
+- **🇮🇳 22 Indian Languages**: Speak in Hindi, Punjabi, Bengali, Tamil, Telugu, Gujarati, Marathi, Kannada, Malayalam, and more.
+- **🌍 Universal LLM Support**: DeepSeek, xAI (Grok), Qwen, OpenAI, Anthropic, Groq, Google Gemini, Sarvam, Mistral, Cerebras, Ollama, Bedrock, and more.
+- **🎙️ Indic Voice Interface**: Sarvam Saaras v3 (STT) translates any Indian language to English, Bulbul v3 (TTS) reads responses back.
+- **⚡ Zero-State Resilience**: Boots in <300ms, persistent YAML config, hot-swappable model overrides.
 
 ---
 
@@ -43,9 +45,10 @@ bhai-code setup
 ```
 
 The interactive wizard will configure:
-1. **VibeLLM** — Your persona brain (e.g., `sarvam/sarvam-105b`, `groq/llama-3.3-70b-versatile`)
-2. **CoderAgent** — Your tool-calling brain (e.g., `openai/gpt-4o`, `anthropic/claude-sonnet-4-20250514`)
+1. **VibeLLM** — Your planner/persona brain (e.g., `sarvam/sarvam-105b`, `groq/llama-3.3-70b-versatile`)
+2. **CoderAgent** — Your autonomous worker brain (e.g., `openai/gpt-4o`, `anthropic/claude-3-5-sonnet-20241022`)
 3. **Sarvam AI** — Voice interface API key (optional)
+4. **Ollama Port** — Local inference configuration
 
 ### Model Format
 
@@ -53,34 +56,41 @@ Uses [litellm's model naming](https://docs.litellm.ai/docs/providers):
 
 | Provider | Format | Example |
 |----------|--------|---------|
+| Anthropic | `anthropic/model` | `anthropic/claude-3-5-sonnet-20241022` |
 | OpenAI | `openai/model` | `openai/gpt-4o` |
-| Anthropic | `anthropic/model` | `anthropic/claude-sonnet-4-20250514` |
-| Google | `gemini/model` | `gemini/gemini-2.5-flash` |
+| Google | `gemini/model` | `gemini/gemini-2.5-pro` |
+| DeepSeek | `deepseek/model` | `deepseek/deepseek-coder` |
+| xAI | `xai/model` | `xai/grok-beta` |
 | Groq | `groq/model` | `groq/llama-3.3-70b-versatile` |
 | Sarvam | `sarvam/model` | `sarvam/sarvam-105b` |
-| Mistral | `mistral/model` | `mistral/mistral-large-latest` |
-| Cerebras | `cerebras/model` | `cerebras/llama-3.3-70b` |
 | Ollama | `ollama/model` | `ollama/llama3` |
 
 ---
 
 ## 💬 Usage
 
-### Text Mode
-
+### Interactive Menu (Recommended)
 ```bash
-# Single prompt
-bhai-code text "find all TODO comments in this project"
+# Opens the rich terminal UI for chats, session management, and settings
+bhai-code
+```
 
-# Interactive chat
-bhai-code text "what does this codebase do?" --interactive
+### Text Mode
+```bash
+# Directly start a new chat session interactively
+bhai-code text
+
+# Single prompt execution
+bhai-code text "explain the pyproject.toml file"
+
+# Resume a specific session
+bhai-code text --session-id <uuid>
 
 # Override models on the fly
 bhai-code text "optimize this Dockerfile" --vibe-model groq/llama-3.3-70b-versatile --coder-model openai/gpt-4o
 ```
 
 ### Voice Mode
-
 ```bash
 # Live microphone
 bhai-code listen
@@ -90,7 +100,6 @@ bhai-code listen --file recording.wav
 ```
 
 ### View Config
-
 ```bash
 bhai-code config
 ```
@@ -104,36 +113,41 @@ User Input (Any of 22 Indian Languages / English)
          │
          ▼
 ┌─────────────────────┐
-│   VibeLLM (Brain A)  │  ← Persona + Intent Parsing
+│   VibeLLM (Brain A)  │  ← Persona + Planning + Session Management
 │   Sarvam-105B / any  │
 └──────────┬──────────┘
-           │ {"task": "clean English intent"}
+           │ {"task": "step-by-step instructions"}
            ▼
 ┌─────────────────────┐
-│  CoderAgent (Brain B)│  ← Tool-Calling Execution
+│  CoderAgent (Brain B)│  ← Autonomous Execution Loop
 │  Any litellm model   │
 │                      │
 │  Tools:              │
-│  • execute_bash      │  ← [Y/n] guardrail
+│  • read/write/edit   │  ← File System Ops
+│  • execute_bash      │  ← [Y/n] Guardrail
 │  • web_search        │  ← DuckDuckGo
 │  • codebase_context  │  ← AST signatures
 └──────────┬──────────┘
            │ Results
            ▼
 ┌─────────────────────┐
-│   VibeLLM (Brain A)  │  ← Swagger Summary
+│   VibeLLM (Brain A)  │  ← Review & Final Output
 └─────────────────────┘
 ```
 
 ---
 
-## 🔧 Tools
+## 🔧 Tools (MCP-Powered)
 
 | Tool | Description |
 |------|-------------|
-| `execute_bash` | Run shell commands with mandatory `[Y/n]` confirmation, timeout handling |
-| `web_search` | DuckDuckGo search for real-time debugging and docs lookup |
-| `codebase_context` | Smart directory scanner with AST-based signature extraction (anti-context-rot) |
+| `read_file` | Read the exact contents of a file before editing |
+| `write_file` | Create a new file with provided content |
+| `edit_file` | Target specific line ranges to replace code blocks |
+| `list_directory` | Explore project structure to navigate codebase |
+| `execute_bash` | Run shell commands (tests, docker, git) with `[Y/n]` confirmation |
+| `web_search` | DuckDuckGo search for real-time debugging |
+| `codebase_context` | Smart directory scanner with AST-based signature extraction |
 
 ---
 
@@ -143,45 +157,30 @@ User Input (Any of 22 Indian Languages / English)
 bhai-cli/
 ├── src/bhai_cli/
 │   ├── __init__.py          # Package metadata
-│   ├── cli.py               # Typer CLI (setup, text, listen, config)
-│   ├── config_manager.py    # Pydantic YAML/env config engine
-│   ├── orchestrator.py      # Dual-Brain routing logic
-│   ├── audio_engine.py      # Sarvam STT/TTS + mic recording
+│   ├── cli.py               # Rich interactive Typer CLI
+│   ├── config_manager.py    # Configuration & secure secrets
+│   ├── session_manager.py   # Chat history persistence & auto-titling
+│   ├── orchestrator.py      # Dual-Brain Agentic Loop
+│   ├── audio_engine.py      # Sarvam STT/TTS
 │   └── tools/
 │       ├── __init__.py      # Tool registry + JSON schemas
+│       ├── file_ops.py      # Read, Write, Edit, List tools
 │       ├── bash.py          # execute_bash with guardrails
 │       ├── search.py        # web_search via DuckDuckGo
 │       └── codebase.py      # codebase_context with AST
 ├── tests/
-├── pyproject.toml           # Poetry config (lean deps)
-├── README.md
-└── LICENSE                  # Apache-2.0
+├── website/                 # Next.js Landing Page Frontend
+├── pyproject.toml
+├── bhai_cli_documentation.html # Exhaustive local docs (gitignored)
+└── README.md
 ```
 
 ---
 
-## 🔑 Environment Variables
+## 🔑 Environment Variables & Secrets
 
-| Variable | Description |
-|----------|-------------|
-| `SARVAM_API_KEY` | Sarvam AI API key |
-| `VIBE_API_KEY` | VibeLLM provider API key |
-| `CODER_API_KEY` | CoderAgent provider API key |
-| `GROQ_API_KEY` | Groq API key (auto-detected by litellm) |
-| `OPENAI_API_KEY` | OpenAI API key (auto-detected by litellm) |
-| `ANTHROPIC_API_KEY` | Anthropic API key (auto-detected by litellm) |
-| `GEMINI_API_KEY` | Google Gemini API key (auto-detected by litellm) |
-
-You can also use a `.env` file in your working directory.
-
----
-
-## 🗺️ Roadmap (v2)
-
-- [ ] MCP Server connectivity for external tool integration
-- [ ] Streaming responses
-- [ ] Multi-turn CoderAgent memory
-- [ ] Plugin system for custom tools
+API keys are securely isolated in `~/.config/bhai/secrets.yaml` (0600 permissions).
+Supported keys include: `SARVAM_API_KEY`, `VIBE_API_KEY`, `CODER_API_KEY`, `GROQ_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `DEEPSEEK_API_KEY`, `XAI_API_KEY`.
 
 ---
 
